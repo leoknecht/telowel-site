@@ -34,10 +34,14 @@ npm run serve          # aperçu local
 
 Deux verrous dans `config/site.json`, contrôlés par `npm run check:strict` (et par la publication automatique) :
 
-1. plus aucune valeur « À COMPLÉTER » (à ce jour : le téléphone de la société, obligatoire dans les mentions légales) ;
+1. plus aucune valeur « À COMPLÉTER » ;
 2. `publication_validee` passé à `true` après la vérification visuelle de Samuel.
 
 Tant que l'un des deux manque, la publication s'arrête au contrôle strict : rien n'est mis en ligne.
+
+État au 9 décembre 2026 : aperçus validés par Samuel (`publication_validee` à `true`). Le téléphone de la société,
+obligatoire dans les mentions légales d'une société, est reporté à plus tard par décision de Samuel : la ligne est masquée
+tant que `editeur.telephone` est vide ; l'ajouter dès que possible.
 
 ## Pages publiées
 

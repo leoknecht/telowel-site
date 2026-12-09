@@ -56,8 +56,9 @@ test('les textes de la configuration sont échappés', () => {
 });
 
 test('contrôle strict : bloque les valeurs à compléter, accepte une configuration remplie', () => {
-  const d1 = build({ cfg: base(), out: path.join(tmp(), 'dist') });
-  const r1 = checkDist(d1, base(), { strictMode: true });
+  const todo = base(); todo.editeur.telephone = `${TODO} (exemple)`;
+  const d1 = build({ cfg: todo, out: path.join(tmp(), 'dist') });
+  const r1 = checkDist(d1, todo, { strictMode: true });
   assert.ok(r1.errs.some((e) => e.includes(TODO)), 'les valeurs à compléter doivent bloquer');
   const c = filled();
   const d2 = build({ cfg: c, out: path.join(tmp(), 'dist') });

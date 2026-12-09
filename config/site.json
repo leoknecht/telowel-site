@@ -28,7 +28,7 @@
     "tva": "",
     "directeur_publication": "Samuel Valère Buggle, président",
     "email": "contact@telowel.com",
-    "telephone": "À COMPLÉTER (numéro de téléphone de la société, obligatoire)"
+    "telephone": ""
   },
   "hebergeur": {
     "nom": "GitHub, Inc. (service GitHub Pages)",
@@ -36,5 +36,6 @@
     "contact": "https://support.github.com"
   },
   "mise_a_jour": "2026-12-09",
-  "publication_validee": false
+  "publication_validee": true,
+  "_telephone": "Téléphone de la société : obligation légale (mentions légales d'une société), reporté à plus tard par décision de Samuel le 09/12/2026. À ajouter dans editeur.telephone dès que possible."
 }
