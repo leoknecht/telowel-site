@@ -1,0 +1,12 @@
+Dossier de la vidéo (utilisé seulement en mode « fichier »).
+
+Fichiers attendus, aux noms exacts suivants :
+  telowel.mp4          la vidéo, MP4 H.264 + AAC, 1080p ou 720p, MOINS DE 95 Mo
+                       (GitHub refuse les fichiers de plus de 100 Mo ; 4 min à environ 2,5 Mbit/s ≈ 75 Mo)
+  affiche.jpg          image affichée avant la lecture, 1920 x 1080, moins de 300 Ko (facultatif)
+  telowel-fr.vtt       sous-titres français au format WebVTT (obligatoire pour la mise en ligne)
+  transcription.txt    texte intégral de la vidéo (recommandé, affiché sous la vidéo)
+
+Puis : node scripts/video.mjs fichier
+Pour une vidéo hébergée ailleurs (lecteur intégré) : node scripts/video.mjs integration https://…
+Le fichier transcription.txt sert aussi en mode integration.

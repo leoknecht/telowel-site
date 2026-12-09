@@ -1,0 +1,15 @@
+{
+  "name": "telowel-site",
+  "private": true,
+  "description": "Site vitrine statique de Telowel (telowel.com) — sans dépendance, sans base de données, sans JavaScript côté visiteur.",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "check:strict": "node scripts/check.mjs --strict",
+    "test": "node --test scripts/site.test.mjs",
+    "serve": "node scripts/serve.mjs",
+    "video": "node scripts/video.mjs"
+  }
+}
