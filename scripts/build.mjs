@@ -121,22 +121,19 @@ function footer(cfg, rel) {
   return `<footer class="site-footer">
   <div class="wrap">
     <span>© ${esc(year)} ${esc(cfg.nom)}</span>
-    <nav aria-label="Liens légaux"><a href="${rel}mentions-legales/">Mentions légales et confidentialité</a><a href="${rel}#contact">Contact</a></nav>
+    <nav aria-label="Liens légaux"><a href="${rel}mentions-legales/">Mentions légales</a><a href="${rel}privacy/">Confidentialité de l'application</a><a href="${rel}terms/">Conditions d'utilisation</a></nav>
   </div>
 </footer>`;
 }
 
 export function renderIndex(cfg, srcDir = SRC) {
-  const c = cfg.contact || {};
-  const pdf = cfg.dossier_pdf && fs.existsSync(path.join(srcDir, cfg.dossier_pdf))
-    ? `\n        <p><a class="btn" href="${esc(cfg.dossier_pdf)}" download>Télécharger le dossier institutionnel (PDF)</a></p>` : '';
   return `${head(cfg, { title: `${cfg.nom} — ${cfg.accroche}`, description: cfg.description, rel: '', canonicalPath: '/' })}
 <body>
-${header(cfg, '')}
+${header(cfg, '', false)}
 <main id="contenu">
   <div class="hero">
     <div class="wrap">
-      <p class="eyebrow">Application mobile de promotion de l'activité physique</p>
+      <p class="eyebrow">Prévention par l'activité physique</p>
       <h1>${esc(cfg.accroche)}</h1>
       <p class="lead">${esc(cfg.description)}</p>
       ${videoBlock(cfg, srcDir)}
@@ -147,7 +144,7 @@ ${header(cfg, '')}
     <div class="wrap">
       <div class="rule" aria-hidden="true"></div>
       <h2 class="section-title" id="t-bref">Telowel en bref</h2>
-      <p class="section-intro">Une application déjà développée, pensée pour faciliter une pratique régulière et durable, quel que soit le point de départ.</p>
+      <p class="section-intro">Notre ambition : faire de l'activité physique régulière un levier de prévention accessible à tous, avec une application déjà développée.</p>
       <ul class="pillars">
         <li><h3>Une pratique adaptée</h3><p>Des séances et des programmes qui tiennent compte du niveau, des objectifs et des contraintes de chacun, y compris un emploi du temps chargé.</p></li>
         <li><h3>Des repères scientifiques</h3><p>Des contenus pédagogiques qui expliquent simplement les bénéfices de l'activité physique, en citant leurs sources.</p></li>
@@ -164,23 +161,11 @@ ${header(cfg, '')}
       </div>
       <div>
         <p>Nous souhaitons étudier, avec des structures publiques et d'intérêt général, la reprise, l'adaptation ou la diffusion de Telowel auprès de leurs publics, avec un accès gratuit ou à coût très réduit pour les bénéficiaires.</p>
-        <p>Agences régionales de santé, collectivités, établissements et maisons de santé, organismes de prévention : nous serions heureux de vous présenter l'application et d'en discuter avec vous.</p>${pdf}
+        <p>Agences régionales de santé, collectivités, établissements et maisons de santé, organismes de prévention : nous serions heureux de vous présenter l'application et d'en discuter avec vous.</p>
       </div>
     </div>
   </section>
 
-  <section id="contact" aria-labelledby="t-contact">
-    <div class="wrap">
-      <div class="rule" aria-hidden="true"></div>
-      <h2 class="section-title" id="t-contact">Contact</h2>
-      <div class="contact-card">
-        <span class="who">${show(c.nom)}</span>
-        <span class="role">${show(c.fonction)}, ${esc(cfg.nom)}</span>
-        <span>${mail(c.email)}</span>
-        <span>${tel(c.telephone)}</span>
-      </div>
-    </div>
-  </section>
 </main>
 ${footer(cfg, '')}
 </body>
@@ -194,12 +179,12 @@ export function renderLegal(cfg) {
   const thirdParty = cfg.video?.mode === 'integration'
     ? `<p>La vidéo de présentation est diffusée par un lecteur intégré fourni par un prestataire (${esc(videoOrigin(cfg))}). Sa lecture établit une connexion avec ce prestataire, qui reçoit votre adresse IP ; reportez-vous à sa politique de confidentialité.</p>`
     : '';
-  return `${head(cfg, { title: `Mentions légales et confidentialité — ${cfg.nom}`, description: `Mentions légales et politique de confidentialité du site ${cfg.nom}.`, rel: '../', canonicalPath: '/mentions-legales/' })}
+  return `${head(cfg, { title: `Mentions légales — ${cfg.nom}`, description: `Mentions légales et politique de confidentialité du site ${cfg.nom}.`, rel: '../', canonicalPath: '/mentions-legales/' })}
 <body>
-${header(cfg, '../')}
+${header(cfg, '../', false)}
 <main id="contenu" class="page">
   <div class="wrap">
-    <h1>Mentions légales et confidentialité</h1>
+    <h1>Mentions légales</h1>
 
     <h2>Éditeur du site</h2>
     <dl>
@@ -224,13 +209,36 @@ ${header(cfg, '../')}
     <h2>Propriété intellectuelle</h2>
     <p>Le nom ${esc(cfg.nom)}, son logo, les textes, images et vidéos de ce site sont protégés. Toute reproduction ou réutilisation sans autorisation écrite de l'éditeur est interdite. Les polices Fraunces et Inter sont distribuées sous licence SIL Open Font License 1.1.</p>
 
-    <h2>Données personnelles et cookies</h2>
+    <h2>Données personnelles et cookies sur ce site</h2>
     <p>Ce site ne dépose aucun cookie, n'utilise aucun outil de mesure d'audience ni de publicité, et ne comporte aucun formulaire : il ne collecte pas de données personnelles.</p>
     <p>Comme tout service web, l'hébergeur peut enregistrer des journaux techniques (dont l'adresse IP des visiteurs) pour assurer la sécurité et le bon fonctionnement du service.</p>
     ${thirdParty}
     <p>Si vous nous écrivez, vos coordonnées sont utilisées uniquement pour vous répondre. Vous pouvez exercer vos droits d'accès, de rectification et d'effacement en écrivant à ${mail(e.email)}, et adresser une réclamation à la CNIL (<a href="https://www.cnil.fr">www.cnil.fr</a>).</p>
 
+    <p>Le traitement des données de l'application mobile Telowel est décrit dans sa <a href="../privacy/">politique de confidentialité</a>.</p>
     <p><small>Dernière mise à jour : ${esc(dateFr(cfg.mise_a_jour))}</small></p>
+  </div>
+</main>
+${footer(cfg, '../')}
+</body>
+</html>
+`;
+}
+
+export function renderAppDoc(cfg, slug, titre, contentDir = path.join(ROOT, 'content')) {
+  const e = cfg.editeur || {};
+  const editeur = `${esc(e.denomination)}, ${esc(e.forme_juridique)} au capital de ${esc(e.capital)}, ${esc(e.immatriculation)}, dont le siège est situé ${esc(e.siege)}`;
+  let body = fs.readFileSync(path.join(contentDir, `${slug}.html`), 'utf8')
+    .replaceAll('{{EDITEUR}}', editeur).replaceAll('{{EMAIL}}', mail(e.email)).replaceAll('{{MAJ}}', esc(dateFr(cfg.mise_a_jour)));
+  if (body.includes('{{')) throw new Error(`content/${slug}.html : marqueur non remplacé`);
+  return `${head(cfg, { title: `${titre} — ${cfg.nom}`, description: `${titre} de l'application ${cfg.nom}.`, rel: '../', canonicalPath: `/${slug}/` })}
+<body>
+${header(cfg, '../', false)}
+<main id="contenu" class="page doc">
+  <div class="wrap">
+    <h1>${esc(titre)}</h1>
+    <p class="doc-intro">Ce document concerne l'application mobile ${esc(cfg.nom)}.</p>
+${body}
   </div>
 </main>
 ${footer(cfg, '../')}
@@ -274,10 +282,14 @@ export function build({ cfg = loadConfig(), out = DIST, base = process.env.SITE_
   fs.writeFileSync(path.join(out, 'index.html'), renderIndex(cfg));
   fs.mkdirSync(path.join(out, 'mentions-legales'), { recursive: true });
   fs.writeFileSync(path.join(out, 'mentions-legales', 'index.html'), renderLegal(cfg));
+  for (const [slug, titre] of [['privacy', 'Politique de confidentialité'], ['terms', "Conditions d'utilisation"]]) {
+    fs.mkdirSync(path.join(out, slug), { recursive: true });
+    fs.writeFileSync(path.join(out, slug, 'index.html'), renderAppDoc(cfg, slug, titre));
+  }
   fs.writeFileSync(path.join(out, '404.html'), render404(cfg, base));
   const domain = String(cfg.domaine).replace(/\/$/, '');
   fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${domain}/sitemap.xml\n`);
-  fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${domain}/</loc><lastmod>${cfg.mise_a_jour}</lastmod></url>\n  <url><loc>${domain}/mentions-legales/</loc><lastmod>${cfg.mise_a_jour}</lastmod></url>\n</urlset>\n`);
+  fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${domain}/</loc><lastmod>${cfg.mise_a_jour}</lastmod></url>\n  <url><loc>${domain}/mentions-legales/</loc><lastmod>${cfg.mise_a_jour}</lastmod></url>\n  <url><loc>${domain}/privacy/</loc><lastmod>${cfg.mise_a_jour}</lastmod></url>\n  <url><loc>${domain}/terms/</loc><lastmod>${cfg.mise_a_jour}</lastmod></url>\n</urlset>\n`);
   fs.writeFileSync(path.join(out, '.nojekyll'), '');
   return out;
 }

@@ -145,3 +145,8 @@ section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
 .page dd { margin: 0; }
 @media (max-width: 560px) { .page dl { grid-template-columns: 1fr; } .page dd { margin-bottom: .5rem; } }
 .todo { background: #fff3cd; color: #6b4e00; border: 1px dashed #c99a00; border-radius: 4px; padding: 0 .3rem; }
+
+/* Documents de l'application (/privacy, /terms) */
+.doc .doc-intro, .doc .maj { color: var(--muted); font-size: .95rem; }
+.doc ul { padding-left: 1.2rem; }
+.doc li { margin: .4rem 0; }

@@ -1,11 +1,9 @@
 {
-  "_lisez_moi": "Seul fichier à modifier pour les textes variables, les coordonnées et la vidéo. Toute valeur « À COMPLÉTER » bloque la mise en ligne (npm run check:strict). Voir README.md.",
-
+  "_lisez_moi": "Seul fichier à modifier pour les textes variables, les coordonnées et la vidéo. Toute valeur « À COMPLÉTER » bloque la mise en ligne, de même que publication_validee à false (validation visuelle de Samuel). Voir README.md.",
   "domaine": "https://telowel.com",
   "nom": "Telowel",
   "accroche": "L'activité physique régulière, accessible à chacun.",
   "description": "Telowel est une application mobile qui aide chacun à pratiquer une activité physique régulière, adaptée à son niveau et à son quotidien, et qui rend les connaissances scientifiques accessibles au grand public.",
-
   "video": {
     "_modes": "attente = emplacement provisoire ; fichier = MP4 placé dans src/video/ ; integration = lecteur d'un hébergeur (adresse https d'intégration)",
     "mode": "attente",
@@ -21,33 +19,22 @@
     },
     "transcription": "video/transcription.txt"
   },
-
-  "dossier_pdf": "",
-
-  "contact": {
-    "nom": "À COMPLÉTER (prénom et nom de Samuel)",
-    "fonction": "Fondateur",
-    "email": "À COMPLÉTER (adresse @telowel.com)",
-    "telephone": "À COMPLÉTER"
-  },
-
   "editeur": {
-    "denomination": "À COMPLÉTER (dénomination sociale)",
-    "forme_juridique": "À COMPLÉTER (SAS, SASU, EI…)",
-    "capital": "À COMPLÉTER (capital social, si société)",
-    "siege": "À COMPLÉTER (adresse du siège)",
-    "immatriculation": "À COMPLÉTER (RCS + ville, ou SIREN)",
+    "denomination": "Telowel",
+    "forme_juridique": "SASU (société par actions simplifiée unipersonnelle)",
+    "capital": "10 €",
+    "siege": "14 rue Saint-Exupéry, Étage O, Bois de Nèfles Saint-Paul, 97411 Saint-Paul, La Réunion, France",
+    "immatriculation": "RCS Saint-Denis de La Réunion 109 832 451 — SIRET du siège 109 832 451 00016",
     "tva": "",
-    "directeur_publication": "À COMPLÉTER (prénom et nom)",
-    "email": "À COMPLÉTER",
-    "telephone": "À COMPLÉTER"
+    "directeur_publication": "Samuel Valère Buggle, président",
+    "email": "contact@telowel.com",
+    "telephone": "À COMPLÉTER (numéro de téléphone de la société, obligatoire)"
   },
-
   "hebergeur": {
     "nom": "GitHub, Inc. (service GitHub Pages)",
     "adresse": "88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis",
     "contact": "https://support.github.com"
   },
-
-  "mise_a_jour": "2026-12-09"
+  "mise_a_jour": "2026-12-09",
+  "publication_validee": false
 }

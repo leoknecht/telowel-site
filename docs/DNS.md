@@ -3,6 +3,24 @@
 Rien n'est modifié dans les DNS tant que ce plan n'est pas validé. Le site reste d'abord publié à l'adresse provisoire
 `https://samuelbuggle-crypto.github.io/telowel-site/` (une fois les mentions légales complétées).
 
+## État relevé le 9 décembre 2026 (lecture seule, depuis le PC de Léo)
+
+| Enregistrement | Valeur actuelle | Action prévue |
+| --- | --- | --- |
+| NS | ns-245-c, ns-84-a, ns-76-b.gandi.net (LiveDNS Gandi) | aucune |
+| MX | 10 spool.mail.gandi.net, 50 fb.mail.gandi.net (messagerie Gandi) | **aucune** |
+| TXT `@` | `v=spf1 include:_mailcust.gandi.net ?all` (messagerie) | **aucune** |
+| TXT `@` | `google-site-verification=…` | aucune |
+| TXT `_dmarc` | `v=DMARC1; p=none;` | **aucune** |
+| A `@` | 216.24.57.1 (Render : site actuel, page commerciale issue de Base44) | remplacé par les 4 A GitHub |
+| AAAA `@` | aucun | ajout des 4 AAAA GitHub |
+| CNAME `www` | base44.onrender.com | remplacé par `samuelbuggle-crypto.github.io` |
+
+Conséquence à accepter explicitement : la page actuellement servie sur telowel.com (page d'accueil commerciale avec essai
+gratuit, hébergée chez Render) ne sera plus accessible sur ce domaine. Sa page `/privacy` (version du 21 octobre 2026)
+sera remplacée par la politique de confidentialité actuelle de l'application ; `/terms` répond aujourd'hui « page
+introuvable » et sera créée.
+
 ## Principe : ne toucher à rien qui concerne la messagerie
 
 La messagerie dépend des enregistrements **MX**, des **TXT** (SPF `v=spf1…`, DKIM, vérifications de domaine),
@@ -47,9 +65,8 @@ Points d'attention à vérifier dans l'inventaire avant d'appliquer :
    ne pas changer les A de `@` avant d'avoir corrigé le MX avec le fournisseur. Cas rare, mais bloquant.
 2. **Une redirection web ou un site existant** chez le registraire sur `@` ou `www` : à désactiver au moment du changement.
 3. **Un enregistrement CAA** : s'il existe, il doit autoriser `letsencrypt.org` (certificats HTTPS de GitHub Pages).
-4. **Les adresses utilisées par l'application** : l'app renvoie vers `https://telowel.com/terms` et
-   `https://telowel.com/privacy` (fichier `src/lib/trialConfig.js` du dépôt principal). Ces deux pages devront exister sur
-   le nouveau site **avant** le changement, sinon les liens de l'app (et de la fiche App Store) seront cassés.
+4. **Les adresses utilisées par l'application** : `https://telowel.com/terms` et `https://telowel.com/privacy`
+   (fichier `src/lib/trialConfig.js` du dépôt principal) sont publiées par le nouveau site (`/terms/` et `/privacy/`).
 
 ## Étape 3 — Activer le domaine et HTTPS dans le dépôt
 

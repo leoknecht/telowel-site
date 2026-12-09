@@ -20,7 +20,7 @@ export function checkDist(dist = DIST, cfg = loadConfig(), { strictMode = strict
   const files = [];
   (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); e.isDirectory() ? walk(p) : files.push(p); } })(dist);
   const rel = (p) => path.relative(dist, p).split(path.sep).join('/');
-  for (const need of ['index.html', 'mentions-legales/index.html', '404.html', 'assets/styles.css', 'assets/logo.svg', 'robots.txt', 'sitemap.xml'])
+  for (const need of ['index.html', 'mentions-legales/index.html', '404.html', 'assets/styles.css', 'assets/logo.svg', 'robots.txt', 'sitemap.xml', 'privacy/index.html', 'terms/index.html'])
     if (!fs.existsSync(path.join(dist, need))) errs.push(`fichier manquant : ${need}`);
 
   let embedOrigin = null;
@@ -64,6 +64,7 @@ export function checkDist(dist = DIST, cfg = loadConfig(), { strictMode = strict
   }
   if (weight > MAX_PAGE_WEIGHT) errs.push(`poids du site hors vidéo : ${(weight / 1024).toFixed(0)} Ko (> 400 Ko)`);
 
+  if (cfg.publication_validee !== true) (strictMode ? errs : warns).push('publication_validee est à false : validation visuelle de Samuel attendue avant la mise en ligne');
   const v = cfg.video || {};
   if (v.mode === 'attente') warns.push('vidéo : emplacement provisoire (mode « attente »)');
   if (v.mode === 'fichier' && !fs.existsSync(path.join(dist, v.fichier?.sous_titres || '_'))) (strictMode ? errs : warns).push('vidéo : fichier de sous-titres absent (accessibilité)');

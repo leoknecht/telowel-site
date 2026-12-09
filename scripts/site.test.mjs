@@ -11,9 +11,8 @@ const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'telowel-site-'));
 const base = () => structuredClone(loadConfig());
 function filled() {
   const c = base();
-  c.contact = { nom: 'Prénom Nom', fonction: 'Fondateur', email: 'contact@telowel.com', telephone: '+33 6 00 00 00 00' };
-  c.editeur = { denomination: 'Telowel (exemple)', forme_juridique: 'SAS', capital: '1 000 €', siege: '1 rue Exemple, 97400 Saint-Denis',
-    immatriculation: 'RCS Saint-Denis 000 000 000', tva: '', directeur_publication: 'Prénom Nom', email: 'contact@telowel.com', telephone: '+33 6 00 00 00 00' };
+  c.editeur.telephone = '+262 000 00 00 00';
+  c.publication_validee = true;
   return c;
 }
 
@@ -64,15 +63,22 @@ test('contrôle strict : bloque les valeurs à compléter, accepte une configura
   const d2 = build({ cfg: c, out: path.join(tmp(), 'dist') });
   const r2 = checkDist(d2, c, { strictMode: true });
   assert.deepEqual(r2.errs, []);
-  assert.match(fs.readFileSync(path.join(d2, 'index.html'), 'utf8'), /href="mailto:contact@telowel.com"/);
+  assert.match(fs.readFileSync(path.join(d2, 'mentions-legales', 'index.html'), 'utf8'), /href="mailto:contact@telowel.com"/);
+  assert.match(fs.readFileSync(path.join(d2, 'privacy', 'index.html'), 'utf8'), /SIREN|109 832 451/);
 });
 
 test('aucune ressource externe ni JavaScript dans le site généré', () => {
   const c = filled();
   const d = build({ cfg: c, out: path.join(tmp(), 'dist') });
-  for (const p of ['index.html', 'mentions-legales/index.html', '404.html']) {
+  for (const p of ['index.html', 'mentions-legales/index.html', 'privacy/index.html', 'terms/index.html', '404.html']) {
     const html = fs.readFileSync(path.join(d, p), 'utf8');
     assert.doesNotMatch(html, /<script/i);
     assert.doesNotMatch(html, /fonts\.googleapis|cdn\.|youtube|vimeo/);
   }
+});
+
+test('la publication reste bloquée sans validation visuelle', () => {
+  const c = filled(); c.publication_validee = false;
+  const d = build({ cfg: c, out: path.join(tmp(), 'dist') });
+  assert.ok(checkDist(d, c, { strictMode: true }).errs.some((e) => e.includes('publication_validee')));
 });

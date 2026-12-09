@@ -8,7 +8,8 @@ Le générateur n'utilise que Node.js (version 18 ou plus), **sans aucune dépen
 
 | Chemin | Rôle |
 | --- | --- |
-| `config/site.json` | **Le seul fichier à modifier** : accroche, coordonnées, mentions légales, réglage de la vidéo |
+| `config/site.json` | **Le fichier à modifier** : accroche, mentions légales, réglage de la vidéo, verrou de publication |
+| `content/` | Textes de la politique de confidentialité et des conditions d'utilisation de l'application |
 | `src/assets/` | Feuille de style, logos (repris de l'application), polices Fraunces et Inter (licence OFL) |
 | `src/video/` | Fichiers de la vidéo en mode « fichier » (voir `src/video/LISEZ-MOI.txt`) |
 | `scripts/build.mjs` | Génère le site dans `dist/` |
@@ -31,8 +32,19 @@ npm run serve          # aperçu local
 
 ## Avant la première mise en ligne
 
-Remplacer toutes les valeurs « À COMPLÉTER » de `config/site.json` (contact, éditeur, directeur de la publication).
-Tant qu'il en reste une, la publication automatique s'arrête au contrôle strict : rien n'est mis en ligne.
+Deux verrous dans `config/site.json`, contrôlés par `npm run check:strict` (et par la publication automatique) :
+
+1. plus aucune valeur « À COMPLÉTER » (à ce jour : le téléphone de la société, obligatoire dans les mentions légales) ;
+2. `publication_validee` passé à `true` après la vérification visuelle de Samuel.
+
+Tant que l'un des deux manque, la publication s'arrête au contrôle strict : rien n'est mis en ligne.
+
+## Pages publiées
+
+`/` (présentation et vidéo), `/mentions-legales/`, et les deux documents de l'application mobile, déjà référencés par
+celle-ci : `/privacy/` (politique de confidentialité, texte de `content/privacy.html`) et `/terms/` (conditions
+d'utilisation, `content/terms.html`). Ces deux textes sont repris de l'application (`PrivacyPolicyContent.jsx` et
+`Terms.jsx`) ; l'identité de l'éditeur et l'adresse de contact sont insérées depuis `config/site.json`.
 
 ## Intégrer ou remplacer la vidéo
 
