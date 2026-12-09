@@ -1,7 +1,7 @@
 # Connexion de telowel.com — plan, à appliquer seulement après validation de Samuel
 
 Rien n'est modifié dans les DNS tant que ce plan n'est pas validé. Le site reste d'abord publié à l'adresse provisoire
-`https://samuelbuggle-crypto.github.io/telowel-site/` (une fois les mentions légales complétées).
+`https://leoknecht.github.io/telowel-site/` (une fois les mentions légales complétées).
 
 ## État relevé le 9 décembre 2026 (lecture seule, depuis le PC de Léo)
 
@@ -14,7 +14,7 @@ Rien n'est modifié dans les DNS tant que ce plan n'est pas validé. Le site res
 | TXT `_dmarc` | `v=DMARC1; p=none;` | **aucune** |
 | A `@` | 216.24.57.1 (Render : site actuel, page commerciale issue de Base44) | remplacé par les 4 A GitHub |
 | AAAA `@` | aucun | ajout des 4 AAAA GitHub |
-| CNAME `www` | base44.onrender.com | remplacé par `samuelbuggle-crypto.github.io` |
+| CNAME `www` | base44.onrender.com | remplacé par `leoknecht.github.io` |
 
 Conséquence à accepter explicitement : la page actuellement servie sur telowel.com (page d'accueil commerciale avec essai
 gratuit, hébergée chez Render) ne sera plus accessible sur ce domaine. Sa page `/privacy` (version du 21 octobre 2026)
@@ -38,7 +38,7 @@ GitHub affiche un enregistrement à ajouter, de la forme :
 
 | Type | Nom | Valeur |
 | --- | --- | --- |
-| TXT | `_github-pages-challenge-samuelbuggle-crypto` | (code fourni par GitHub) |
+| TXT | `_github-pages-challenge-leoknecht` | (code fourni par GitHub) |
 
 Cet enregistrement protège le domaine contre une prise de contrôle par un autre compte GitHub. Le laisser en place
 après la vérification.
@@ -55,7 +55,7 @@ après la vérification.
 | AAAA | `@` | 2606:50c0:8001::153 | |
 | AAAA | `@` | 2606:50c0:8002::153 | |
 | AAAA | `@` | 2606:50c0:8003::153 | |
-| CNAME | `www` | `samuelbuggle-crypto.github.io` | sans le nom du dépôt |
+| CNAME | `www` | `leoknecht.github.io` | sans le nom du dépôt |
 
 Source : [documentation GitHub Pages, domaine personnalisé](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
 
