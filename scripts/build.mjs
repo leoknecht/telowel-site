@@ -69,9 +69,10 @@ export function videoBlock(cfg, srcDir = SRC) {
   let transcript = '';
   if (v.mode !== 'attente' && exists(v.transcription)) {
     const txt = fs.readFileSync(path.join(srcDir, v.transcription), 'utf8').trim();
-    if (txt) transcript = `\n      <details class="transcript"><summary>Lire la transcription de la vidéo</summary><div>${esc(txt)}</div></details>`;
+    if (txt) transcript = `\n      <details class="transcript"><summary>Lire le texte de la vidéo</summary><div>${esc(txt)}</div></details>`;
   }
-  const caption = v.mode === 'attente' ? '' : `\n      <p class="video-caption">${title} · ${esc(v.duree || '')} · sous-titres disponibles</p>`;
+  const extra = v.audio === 'musique' ? 'musique seule, texte à l\'écran' : 'sous-titres disponibles';
+  const caption = v.mode === 'attente' ? '' : `\n      <p class="video-caption">${title} · ${esc(v.duree || '')} · ${extra}</p>`;
   return `<div class="video-block" id="video">
       <div class="video-frame">
         ${inner}
@@ -140,29 +141,49 @@ ${header(cfg, '', false)}
     </div>
   </div>
 
-  <section aria-labelledby="t-bref">
+  <section aria-labelledby="t-approche">
     <div class="wrap">
       <div class="rule" aria-hidden="true"></div>
-      <h2 class="section-title" id="t-bref">Telowel en bref</h2>
-      <p class="section-intro">Notre ambition : faire de l'activité physique régulière un levier de prévention accessible à tous, avec une application déjà développée.</p>
+      <h2 class="section-title" id="t-approche">Notre approche</h2>
+      <p class="section-intro">Dépasser les programmes standardisés en tenant compte de ce qui rend la pratique possible, ou non, pour chaque personne : sa physiologie, son contexte hormonal, ses contraintes quotidiennes et ses besoins.</p>
       <ul class="pillars">
-        <li><h3>Une pratique adaptée</h3><p>Des séances et des programmes qui tiennent compte du niveau, des objectifs et des contraintes de chacun, y compris un emploi du temps chargé.</p></li>
-        <li><h3>Des repères scientifiques</h3><p>Des contenus pédagogiques qui expliquent simplement les bénéfices de l'activité physique, en citant leurs sources.</p></li>
-        <li><h3>Un accompagnement dans la durée</h3><p>Un suivi de la progression et des rappels pour installer l'activité physique dans le quotidien.</p></li>
+        <li><span class="num">01</span><h3>Prévention</h3><p>Faire passer de la recommandation à une pratique régulière et durable.</p></li>
+        <li><span class="num">02</span><h3>Personnalisation</h3><p>Âge, niveau, contraintes, ressentis et contexte hormonal ajustent chaque semaine.</p></li>
+        <li><span class="num">03</span><h3>Science</h3><p>Des publications authentifiées, expliquées et reliées à la pratique.</p></li>
+        <li><span class="num">04</span><h3>Accessibilité</h3><p>Un coût technique par personne qui reste bas quand le nombre d'utilisateurs augmente.</p></li>
       </ul>
     </div>
   </section>
 
-  <section class="approach" aria-labelledby="t-demarche">
+  <section class="approach" aria-labelledby="t-ensemble">
     <div class="wrap">
       <div>
         <div class="rule" aria-hidden="true"></div>
-        <h2 class="section-title" id="t-demarche">Notre démarche</h2>
+        <h2 class="section-title" id="t-ensemble">Construire ensemble de nouvelles perspectives de prévention</h2>
       </div>
       <div>
-        <p>Nous souhaitons étudier, avec des structures publiques et d'intérêt général, la reprise, l'adaptation ou la diffusion de Telowel auprès de leurs publics, avec un accès gratuit ou à coût très réduit pour les bénéficiaires.</p>
-        <p>Agences régionales de santé, collectivités, établissements et maisons de santé, organismes de prévention : nous serions heureux de vous présenter l'application et d'en discuter avec vous.</p>
+        <p>Telowel est conçu pour renforcer l'action des acteurs de la prévention, sans s'y substituer. Telowel s'inscrit dans une démarche de promotion de la santé par l'activité physique, sans finalité diagnostique ou thérapeutique ni revendication de prévention d'une maladie spécifique.</p>
+        <ul class="contexts">
+          <li><strong>ARS et acteurs territoriaux de santé</strong> : des initiatives numériques complémentaires aux politiques de promotion de l'activité physique et de prévention, adaptées aux priorités régionales.</li>
+          <li><strong>Maisons Sport-Santé et professionnels</strong> : prolonger l'accompagnement humain dans la vie quotidienne, entre deux rendez-vous, sans jamais s'y substituer.</li>
+          <li><strong>Collectivités territoriales</strong> : des dispositifs accessibles à des populations plus larges, ajustés aux besoins et aux ressources du territoire.</li>
+          <li><strong>Programmes ciblés</strong> : personnes sédentaires, seniors, femmes en périménopause ou ménopausées, personnes en reprise d'activité.</li>
+        </ul>
+        <p>Dans le cadre de collaborations institutionnelles, ce modèle pourrait permettre d'envisager un accès gratuit ou financièrement accessible pour les bénéficiaires ; les modalités restent à définir ensemble.</p>
       </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-etat">
+    <div class="wrap">
+      <div class="rule" aria-hidden="true"></div>
+      <h2 class="section-title" id="t-etat">Où en est Telowel aujourd'hui</h2>
+      <ul class="pillars status">
+        <li><h3>Une application fonctionnelle</h3><p>Sur iPhone en version de test ; Android à partir du même code, à publier.</p></li>
+        <li><h3>Une science déployée</h3><p>Veille, collecte et contrôles scientifiques actifs côté serveur, vérifiés en production.</p></li>
+        <li><h3>Une démarche d'évaluation</h3><p>Une phase de tests approfondis s'ouvre ; un pilote permettrait de mesurer la régularité de la pratique, l'engagement, l'accessibilité, la satisfaction et le maintien dans le temps.</p></li>
+      </ul>
+      <p class="note">Aucun résultat clinique ni impact populationnel propre à Telowel n'est encore démontré : c'est précisément ce qu'une évaluation conjointe permettrait d'établir.</p>
     </div>
   </section>
 

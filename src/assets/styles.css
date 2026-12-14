@@ -150,3 +150,11 @@ section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
 .doc .doc-intro, .doc .maj { color: var(--muted); font-size: .95rem; }
 .doc ul { padding-left: 1.2rem; }
 .doc li { margin: .4rem 0; }
+
+/* Contenu aligné sur le dossier institutionnel (décembre 2026) */
+.pillars .num { display: block; font-size: .8rem; font-weight: 600; letter-spacing: .1em; color: var(--terracotta); margin-bottom: .35rem; }
+.pillars.status li { border-top: 3px solid var(--forest); border-radius: 0 0 var(--radius) var(--radius); }
+.contexts { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .75rem; }
+.contexts li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: .9rem 1.1rem; }
+.contexts strong { color: var(--forest); }
+.note { margin: 1.2rem 0 0; font-size: .9rem; color: var(--muted); max-width: 72ch; }

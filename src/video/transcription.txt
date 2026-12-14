@@ -1,0 +1,47 @@
+Vidéo sans voix off (musique seule) : voici le texte affiché à l'écran. Démonstration sur données fictives.
+
+Telowel. L'activité physique adaptée à chaque personne, expliquée, partagée.
+
+01 — La pratique
+Tout part de ce que Claire déclare : ses objectifs, ses capacités, ses disponibilités et ses conditions de pratique. Santé, course et renforcement, niveau intermédiaire, 4 soirs par semaine, sans matériel. Si elle déclarait une blessure, les exercices concernés seraient écartés.
+Sa semaine est construite à partir de ces réponses : 4 séances sur ses créneaux libres, course et renforcement. Ici, 30 min à domicile, avec des exercices sans matériel. Calculée par l'application, sans IA, et modifiable à tout moment.
+Séances guidées, pas à pas. Chaque exercice : séries, répétitions, temps de repos. Avec accompagnement vocal (non diffusé ici). Une gêne ? Elle se signale en pleine séance, d'un geste.
+Le téléphone compte les répétitions : une estimation, que l'on corrige avant de valider.
+Dehors, chaque sortie compte : distance, durée et allure, à partir du tracé.
+Suivre ses progrès, en langage clair. L'IA résume 8 semaines de séances en phrases simples, pour comprendre ses chiffres, pas seulement les voir.
+
+02 — Au quotidien
+Repas et séances, dans le même calendrier. Un jour de course, le repère du jour augmente : la séance est comptée. Un repère large et facultatif, affiché seulement si Claire le demande.
+Ses contraintes comptent : allergies, aliments évités, envies. Les allergènes déclarés sont pris en compte et les ingrédients proposés font l'objet d'un contrôle automatisé. Lire les étiquettes reste indispensable.
+Une idée de repas pour ce jour de course, rédigée par l'IA selon ses goûts, tenant compte de son activité et de ses préférences alimentaires. Claire peut demander une autre idée, ou simplement s'en inspirer.
+Claire peut noter son ressenti, en quelques secondes. Sommeil, fatigue, bouffées de chaleur : un suivi facultatif, activé avec son accord.
+Trois nuits difficiles en sept jours : Telowel repère une tendance, à partir de ce qu'elle a déclaré, pas d'une supposition. Calcul de l'application, sans IA.
+Une proposition pour la fin de semaine, qu'elle accepte ou refuse. Chaque changement est montré avant d'être appliqué. Telowel propose également un suivi facultatif du cycle menstruel, tenant compte des ressentis quotidiens.
+Cycle menstruel, périménopause, ménopause : le contexte hormonal et les symptômes associés, intégrés à la personnalisation. Suivi facultatif, activé avec consentement ; aucune séance modifiée sans validation ; ni diagnostic ni traitement.
+
+03 — L'Académie
+Chaque lundi, trois publications choisies selon le profil, tirées d'une bibliothèque de plus de 70 études vérifiées.
+Pourquoi cette étude ? Elle correspond au profil de Claire : elle pratique le renforcement musculaire, elle a déclaré être en périménopause, et l'étude porte sur des femmes avant et après la ménopause.
+Ce que les chercheurs ont observé : autant de progrès en force avant qu'après la ménopause. Méta-analyse de 126 études, 4 019 femmes.
+La même étude se lit en une phrase, simplement, ou en détail.
+Ce qu'elle ne permet pas de prédire : la progression d'une personne en particulier. La publication originale reste consultable (PMID 41963141).
+Ce que Claire peut décider : essayer 2 séances de renforcement par semaine. Après chaque séance, elle note l'effort ressenti ; l'essai dure 28 jours ; sa semaine ne change pas sans son accord.
+Pendant l'essai, Telowel fait le point avec Claire : au jour 14, elle note son ressenti ; au jour 28, l'effort ressenti avant et pendant l'essai est comparé. Ici, pas d'écart net : un repère personnel, pas une mesure de la force.
+Dans son programme, la même idée est déjà une règle : au moins 2 séances de renforcement, avec les sources affichées.
+
+04 — La communauté
+Partager une sortie en gardant la main : départ et arrivée retirés du tracé publié.
+Une activité proposée, chacun peut la rejoindre : « Marche active au parc », 3 places prises sur 10, puis 4. Pour trouver des partenaires et ne plus pratiquer seul.
+S'encourager, échanger entre membres : une première séance partagée, des réactions, des commentaires.
+Un club ou une association peut animer son espace : des activités y sont proposées, les membres s'inscrivent, partagent et échangent. Un relais pour les clubs et associations qui font bouger leur territoire.
+
+05 — Le Coach
+Claire l'écrit au Coach : « Je suis épuisée cette semaine… ». Il propose pour mercredi une séance de 15 min, d'intensité faible. Elle accepte : la séance est remplacée dans son planning. L'IA comprend la demande ; la séance vient de la bibliothèque, calculée sans IA.
+Thomas trouve sa séance « trop difficile pour reprendre ». Le Coach propose une séance plus accessible : samedi, 15 min, intensité faible. Rien ne change sans sa validation.
+Julie n'est pas libre mercredi : « Je n'ai que 20 minutes jeudi ». La séance passe à jeudi, en 20 min ; lundi et samedi restent inchangés. Une demande en langage courant devient un planning concret.
+
+Telowel, en résumé : programmer selon son profil ; accompagner séance après séance ; adapter selon ses ressentis et ses demandes ; comprendre les connaissances scientifiques qui le concernent ; se nourrir selon son activité et son quotidien ; partager en communauté, en club ou en association.
+
+Telowel. Un logiciel déjà fonctionnel. Une ambition : rendre l'activité physique et les connaissances scientifiques accessibles au plus grand nombre.
+
+Musique : « Motivate », Wavecont (via Pixabay), Pixabay Content License.

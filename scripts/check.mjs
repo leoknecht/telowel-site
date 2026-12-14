@@ -67,7 +67,7 @@ export function checkDist(dist = DIST, cfg = loadConfig(), { strictMode = strict
   if (cfg.publication_validee !== true) (strictMode ? errs : warns).push('publication_validee est à false : validation visuelle de Samuel attendue avant la mise en ligne');
   const v = cfg.video || {};
   if (v.mode === 'attente') warns.push('vidéo : emplacement provisoire (mode « attente »)');
-  if (v.mode === 'fichier' && !fs.existsSync(path.join(dist, v.fichier?.sous_titres || '_'))) (strictMode ? errs : warns).push('vidéo : fichier de sous-titres absent (accessibilité)');
+  if (v.mode === 'fichier' && v.audio !== 'musique' && !fs.existsSync(path.join(dist, v.fichier?.sous_titres || '_'))) (strictMode ? errs : warns).push('vidéo : fichier de sous-titres absent (accessibilité)');
   if (v.mode !== 'attente' && !fs.existsSync(path.join(dist, '..', 'src', v.transcription || '_'))) warns.push('vidéo : transcription absente (recommandée)');
   return { errs, warns, weight };
 }

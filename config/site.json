@@ -2,13 +2,13 @@
   "_lisez_moi": "Seul fichier à modifier pour les textes variables, les coordonnées et la vidéo. Toute valeur « À COMPLÉTER » bloque la mise en ligne, de même que publication_validee à false (validation visuelle de Samuel). Voir README.md.",
   "domaine": "https://telowel.com",
   "nom": "Telowel",
-  "accroche": "L'activité physique régulière, accessible à chacun.",
-  "description": "Telowel est une application mobile qui aide chacun à pratiquer une activité physique régulière, adaptée à son niveau et à son quotidien, et qui rend les connaissances scientifiques accessibles au grand public.",
+  "accroche": "Faire de l'activité physique un levier de prévention accessible à grande échelle.",
+  "description": "Telowel développe une solution numérique de prévention qui associe personnalisation sportive, connaissances scientifiques et maîtrise technologique. Avant, pendant et après l'activité, Telowel accompagne la préparation, la réalisation, le suivi et l'adaptation de la pratique dans la durée.",
   "video": {
     "_modes": "attente = emplacement provisoire ; fichier = MP4 placé dans src/video/ ; integration = lecteur d'un hébergeur (adresse https d'intégration)",
-    "mode": "attente",
+    "mode": "fichier",
     "titre": "Présentation de Telowel",
-    "duree": "environ 4 minutes",
+    "duree": "4 min",
     "fichier": {
       "mp4": "video/telowel.mp4",
       "affiche": "video/affiche.jpg",
@@ -17,7 +17,9 @@
     "integration": {
       "url": ""
     },
-    "transcription": "video/transcription.txt"
+    "transcription": "video/transcription.txt",
+    "audio": "musique",
+    "_audio": "musique = pas de voix off : sous-titres non nécessaires, le texte affiché est repris dans la transcription. voix = sous-titres .vtt obligatoires."
   },
   "editeur": {
     "denomination": "Telowel",
@@ -35,7 +37,7 @@
     "adresse": "88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis",
     "contact": "https://support.github.com"
   },
-  "mise_a_jour": "2026-12-09",
+  "mise_a_jour": "2026-12-14",
   "publication_validee": true,
   "_telephone": "Téléphone de la société : obligation légale (mentions légales d'une société), reporté à plus tard par décision de Samuel le 09/12/2026. À ajouter dans editeur.telephone dès que possible."
 }
