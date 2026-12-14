@@ -127,6 +127,26 @@ function footer(cfg, rel) {
 </footer>`;
 }
 
+function dossierBlock(cfg, srcDir) {
+  const rel = cfg.dossier_pdf;
+  if (!rel) return '';
+  const file = path.join(srcDir, rel);
+  if (!fs.existsSync(file)) throw new Error(`dossier_pdf : ${rel} est absent de src/.`);
+  const mo = (fs.statSync(file).size / 1048576).toFixed(1).replace('.', ',');
+  return `<section class="approach dossier" aria-labelledby="t-dossier">
+    <div class="wrap">
+      <div>
+        <div class="rule" aria-hidden="true"></div>
+        <h2 class="section-title" id="t-dossier">Dossier institutionnel</h2>
+      </div>
+      <div>
+        <p>Présentation de Telowel en cinq pages : notre approche, la science au service de la pratique, la technologie et sa maîtrise économique, et les perspectives de collaboration.</p>
+        <p><a class="btn" href="${esc(rel)}" download>Télécharger le dossier institutionnel (PDF, ${mo} Mo)</a></p>
+      </div>
+    </div>
+  </section>`;
+}
+
 export function renderIndex(cfg, srcDir = SRC) {
   return `${head(cfg, { title: `${cfg.nom} — ${cfg.accroche}`, description: cfg.description, rel: '', canonicalPath: '/' })}
 <body>
@@ -155,24 +175,7 @@ ${header(cfg, '', false)}
     </div>
   </section>
 
-  <section class="approach" aria-labelledby="t-ensemble">
-    <div class="wrap">
-      <div>
-        <div class="rule" aria-hidden="true"></div>
-        <h2 class="section-title" id="t-ensemble">Construire ensemble de nouvelles perspectives de prévention</h2>
-      </div>
-      <div>
-        <p>Telowel est conçu pour renforcer l'action des acteurs de la prévention, sans s'y substituer. Telowel s'inscrit dans une démarche de promotion de la santé par l'activité physique, sans finalité diagnostique ou thérapeutique ni revendication de prévention d'une maladie spécifique.</p>
-        <ul class="contexts">
-          <li><strong>ARS et acteurs territoriaux de santé</strong> : des initiatives numériques complémentaires aux politiques de promotion de l'activité physique et de prévention, adaptées aux priorités régionales.</li>
-          <li><strong>Maisons Sport-Santé et professionnels</strong> : prolonger l'accompagnement humain dans la vie quotidienne, entre deux rendez-vous, sans jamais s'y substituer.</li>
-          <li><strong>Collectivités territoriales</strong> : des dispositifs accessibles à des populations plus larges, ajustés aux besoins et aux ressources du territoire.</li>
-          <li><strong>Programmes ciblés</strong> : personnes sédentaires, seniors, femmes en périménopause ou ménopausées, personnes en reprise d'activité.</li>
-        </ul>
-        <p>Dans le cadre de collaborations institutionnelles, ce modèle pourrait permettre d'envisager un accès gratuit ou financièrement accessible pour les bénéficiaires ; les modalités restent à définir ensemble.</p>
-      </div>
-    </div>
-  </section>
+  ${dossierBlock(cfg, srcDir)}
 
   <section aria-labelledby="t-etat">
     <div class="wrap">

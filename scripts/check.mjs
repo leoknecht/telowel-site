@@ -29,6 +29,7 @@ export function checkDist(dist = DIST, cfg = loadConfig(), { strictMode = strict
   let weight = 0;
   for (const f of files) {
     const size = fs.statSync(f).size;
+    if (/\.pdf$/i.test(f)) { if (size > 10 * 1048576) errs.push(`${rel(f)} : PDF de plus de 10 Mo`); continue; }
     if (/\.(mp4|webm|mov)$/i.test(f)) { if (size > MAX_VIDEO) errs.push(`${rel(f)} : ${(size / 1048576).toFixed(0)} Mo, au-delà de 95 Mo (limite GitHub de 100 Mo par fichier) : recompresser ou passer en mode integration`); continue; }
     weight += size;
     if (!f.endsWith('.html')) continue;
